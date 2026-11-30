@@ -1,5 +1,5 @@
 // Offline shell: serve cached files first, refresh the cache in the background.
-const CACHE = 'thermal-canvas-v1';
+const CACHE = 'thermal-canvas-v2';
 const SHELL = [
   './', 'index.html', 'test.html', 'manifest.webmanifest',
   'assets/styles.css', 'assets/fonts.css', 'assets/icon.svg', 'assets/icon-192.png',

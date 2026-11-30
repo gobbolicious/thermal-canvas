@@ -15,6 +15,8 @@ let doc = { blocks: [] };
 let selectedId = null;
 let settings = store.loadSettings();
 let scale = 1;
+let zoom = 1;                 // 1 = fit the width
+const ZOOMS = [0.35, 0.5, 0.75, 1, 1.5, 2, 3];
 let printing = null;         // AbortController while a print runs
 let fileMode = 'add';
 
@@ -73,7 +75,13 @@ function layout() {
   const dpr = window.devicePixelRatio || 1;
   let w = Math.min(avail, 768);
   if (dpr < 2 && avail * dpr >= W) w = Math.min(Math.floor(avail * dpr / W), Math.floor(768 * dpr / W)) * W / dpr;
+  w *= zoom;
+  if (dpr < 2 && w * dpr >= W) w = Math.round(w * dpr / W) * W / dpr;
   scale = w / W;
+  $('paper').classList.toggle('overview', w * dpr < W);   // fewer screen pixels than dots: smooth instead of aliasing
+  $('zoomLabel').textContent = zoom === 1 ? 'Ajustar' : Math.round(zoom * 100) + '%';
+  $('zoomOut').disabled = zoom <= ZOOMS[0];
+  $('zoomIn').disabled = zoom >= ZOOMS[ZOOMS.length - 1];
   document.documentElement.style.setProperty('--paper-w', w + 'px');
   render();
 }
@@ -161,6 +169,7 @@ function select(id) {
   $('adds').hidden = true;
   $('printBtn').hidden = true;
   render();
+  setTimeout(() => nodes.get(id)?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }), 240);
 }
 
 function deselect() {
@@ -185,16 +194,18 @@ function syncSheet() {
     $('alignIcon').setAttribute('href', '#i-al-' + b.align);
     setSlider('Size', b.size);
   } else if (b.type === 'image') {
+    setSlider('Width', Math.round(b.w / W * 100));
     setSlider('Brightness', b.brightness);
     setSlider('Contrast', b.contrast);
   } else if (b.type === 'line') {
+    setSlider('LineWidth', Math.round(b.w / W * 100));
     setSlider('Thickness', b.thickness);
   }
 }
 
 function setSlider(name, value) {
   $('p' + name).value = value;
-  $('o' + name).textContent = value;
+  $('o' + name).textContent = name.endsWith('Width') ? value + '%' : value;
 }
 
 // ---------------------------------------------------------------- dragging and resizing
@@ -240,12 +251,14 @@ function startGesture(e, id, kind) {
       b.x = Math.round(clamp(x, 24 - b.w, W - 24));
       b.y = Math.round(y);
     } else if (b.type === 'text') {
-      const f = clamp((start.w + dx) / start.w, 10 / start.size, 200 / start.size);
+      const d = Math.abs(dx) >= Math.abs(dy) ? dx : -dy;   // top-right handle: right or up grows
+      const f = clamp((start.w + d) / start.w, 10 / start.size, 200 / start.size);
       b.size = Math.round(start.size * f);
       b.w = Math.round(start.w * f);
       setSlider('Size', b.size);
     } else {
-      let w = Math.max(b.type === 'line' ? 16 : 24, start.w + dx);
+      const d = b.type === 'line' || Math.abs(dx) >= Math.abs(dy) ? dx : -dy;
+      let w = Math.max(b.type === 'line' ? 16 : 24, start.w + d);
       if (Math.abs(b.x + w - W) < SNAP) w = W - b.x;
       b.w = Math.round(Math.min(w, W * 2));
     }
@@ -420,7 +433,7 @@ sheet.addEventListener('click', e => {
 $('pText').addEventListener('focus', () => snapshot());
 $('pText').addEventListener('input', e => { const b = selected(); if (b) { b.text = e.target.value; commit(); } });
 
-const sliders = { Size: 'size', Brightness: 'brightness', Contrast: 'contrast', Thickness: 'thickness' };
+const sliders = { Size: 'size', Brightness: 'brightness', Contrast: 'contrast', Thickness: 'thickness', Width: 'w', LineWidth: 'w' };
 for (const [name, prop] of Object.entries(sliders)) {
   const input = $('p' + name);
   let active = false;
@@ -429,9 +442,15 @@ for (const [name, prop] of Object.entries(sliders)) {
     if (!b) return;
     if (!active) { snapshot(); active = true; }
     const v = Number(input.value);
-    if (prop === 'size' && b.type === 'text') b.w = Math.max(b.w, 24);
-    b[prop] = v;
-    $('o' + name).textContent = v;
+    if (prop === 'w') {
+      const w = Math.round(v / 100 * W);
+      b.x = Math.round(b.x + (b.w - w) / 2);   // keep the block's centre
+      b.w = w;
+      $('o' + name).textContent = v + '%';
+    } else {
+      b[prop] = v;
+      $('o' + name).textContent = v;
+    }
     commit();
   });
   input.addEventListener('change', () => { active = false; });
@@ -521,6 +540,30 @@ document.addEventListener('keydown', e => {
     commit();
   }
 });
+
+function setZoom(z) {
+  const before = bed.scrollTop / Math.max(1, bed.scrollHeight);
+  zoom = clamp(z, ZOOMS[0], ZOOMS[ZOOMS.length - 1]);
+  layout();
+  requestAnimationFrame(() => { bed.scrollTop = before * bed.scrollHeight; });
+}
+$('zoomIn').addEventListener('click', () => setZoom(ZOOMS.find(z => z > zoom + 0.01) ?? zoom));
+$('zoomOut').addEventListener('click', () => setZoom([...ZOOMS].reverse().find(z => z < zoom - 0.01) ?? zoom));
+$('zoomFit').addEventListener('click', () => setZoom(1));
+
+// two-finger pinch on the paper area zooms the whole strip
+let pinch = null;
+const spread = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+bed.addEventListener('touchstart', e => {
+  if (e.touches.length === 2) pinch = { d: spread(e.touches), z: zoom };
+}, { passive: true });
+bed.addEventListener('touchmove', e => {
+  if (!pinch || e.touches.length !== 2) return;
+  e.preventDefault();
+  const z = Math.round(pinch.z * spread(e.touches) / pinch.d * 20) / 20;
+  if (Math.abs(z - zoom) >= 0.05) setZoom(z);
+}, { passive: false });
+bed.addEventListener('touchend', e => { if (e.touches.length < 2) pinch = null; });
 
 new ResizeObserver(layout).observe(bed);
 

@@ -36,6 +36,8 @@
     <symbol id="i-front" viewBox="0 0 24 24"><path d="M12 3 2.5 8 12 13l9.5-5z" fill="currentColor"/><path d="m2.5 12.5 9.5 5 9.5-5M2.5 17l9.5 5 9.5-5" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
     <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M19.5 3v4.5H15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
     <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16" stroke="currentColor" stroke-width="3"/></symbol>
     <symbol id="i-al-left" viewBox="0 0 24 24"><path d="M3 5h18M3 10h11M3 15h18M3 20h11" stroke="currentColor" stroke-width="3"/></symbol>
     <symbol id="i-al-center" viewBox="0 0 24 24"><path d="M3 5h18M6.5 10h11M3 15h18M6.5 20h11" stroke="currentColor" stroke-width="3"/></symbol>
     <symbol id="i-al-right" viewBox="0 0 24 24"><path d="M3 5h18M10 10h11M3 15h18M10 20h11" stroke="currentColor" stroke-width="3"/></symbol>
@@ -56,6 +58,7 @@
   </div>
 </header>
 
+<div class="stage">
 <main class="bed" id="bed">
   <div class="paper" id="paper">
     <canvas id="out" aria-label="Prévia do papel"></canvas>
@@ -67,6 +70,12 @@
     <span>Fim do papel · <b id="lengthLabel">1,5 cm</b></span>
   </div>
 </main>
+<div class="zoom" role="group" aria-label="Zoom do papel">
+  <button class="zoom-btn" id="zoomOut" aria-label="Afastar"><svg><use href="#i-minus"/></svg></button>
+  <button class="zoom-level" id="zoomFit" aria-label="Ajustar à largura"><span id="zoomLabel">100%</span></button>
+  <button class="zoom-btn" id="zoomIn" aria-label="Aproximar"><svg><use href="#i-plus"/></svg></button>
+</div>
+</div>
 
 <footer class="dock" id="dock">
   <div class="dock-inner">
@@ -98,6 +107,7 @@
           <button data-prop="mode" data-val="suave">Suave</button>
           <button data-prop="mode" data-val="contraste">Contraste</button>
         </div>
+        <label class="field slider"><span>Largura</span><input type="range" id="pWidth" min="10" max="100" step="1"><output id="oWidth"></output></label>
         <label class="field slider"><span>Brilho</span><input type="range" id="pBrightness" min="-100" max="100" step="1"><output id="oBrightness"></output></label>
         <label class="field slider"><span>Contraste</span><input type="range" id="pContrast" min="-60" max="60" step="1"><output id="oContrast"></output></label>
         <div class="row">
@@ -112,6 +122,7 @@
           <button data-prop="style" data-val="dashed">Tracejada</button>
           <button data-prop="style" data-val="dotted">Pontilhada</button>
         </div>
+        <label class="field slider"><span>Largura</span><input type="range" id="pLineWidth" min="5" max="100" step="1"><output id="oLineWidth"></output></label>
         <label class="field slider"><span>Espessura</span><input type="range" id="pThickness" min="1" max="16" step="1"><output id="oThickness"></output></label>
       </div>
 

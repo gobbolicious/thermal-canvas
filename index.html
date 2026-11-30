@@ -2,186 +2,153 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thermal Canvas · BLE test</title>
-<style>
-  :root { --bg:#f6f4ef; --fg:#1d1b18; --muted:#6b665d; --line:#d9d4c8; --accent:#1d1b18; --ok:#2f7d4f; --err:#b3362c; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#161513; --fg:#ece8df; --muted:#9a9488; --line:#34312c; --accent:#ece8df; --ok:#6fcf97; --err:#ff8a80; } }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.45 system-ui, sans-serif; }
-  main { max-width:480px; margin:0 auto; padding:24px 16px 48px; }
-  h1 { font-size:22px; margin:0 0 4px; }
-  p.sub { margin:0 0 20px; color:var(--muted); font-size:14px; }
-  section { border-top:1px solid var(--line); padding:16px 0; }
-  h2 { font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 10px; }
-  button { font:inherit; padding:12px 16px; border-radius:10px; border:1px solid var(--accent); background:var(--accent); color:var(--bg); width:100%; margin-bottom:8px; }
-  button.ghost { background:transparent; color:var(--fg); }
-  button:disabled { opacity:.4; }
-  #status { font-weight:600; }
-  #status.ok { color:var(--ok); } #status.err { color:var(--err); }
-  .row { display:flex; gap:8px; }
-  .row label { flex:1; font-size:14px; color:var(--muted); }
-  input { font:inherit; width:100%; padding:10px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--fg); }
-  progress { width:100%; height:10px; }
-  #log { font:12px/1.5 ui-monospace, monospace; white-space:pre-wrap; background:rgba(127,127,127,.08); padding:10px; border-radius:8px; min-height:80px; }
-  canvas { width:100%; image-rendering:pixelated; border:1px solid var(--line); background:#fff; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFCC00">
+<meta name="description" content="Monte e imprima na sua impressora térmica de 58 mm direto do navegador.">
+<title>Thermal Canvas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" href="assets/fonts/fira-sans-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fira-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-<main>
-  <h1>Thermal Canvas</h1>
-  <p class="sub">Teste de impressão por Bluetooth LE. Abra no Chrome do Android com a impressora ligada.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-start" viewBox="0 0 24 24"><path d="M10.2 2.5h3.6v10.5H19l-7 8.5-7-8.5h5.2z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M2.5 10.2h10.5V5l8.5 7-8.5 7v-5.2H2.5z" fill="currentColor"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 5h14M12 5v15M9 20h6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" fill="none" stroke="currentColor" stroke-width="3"/><path d="m4 18 5.5-6.5 4 4.5 2.5-2.5L20 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="9" r="1.8" fill="currentColor"/></symbol>
+    <symbol id="i-line" viewBox="0 0 24 24"><path d="M3 12h18" stroke="currentColor" stroke-width="3"/><path d="M3 7v10M21 7v10" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5.5 17H3V9h18v8h-2.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter"/><path d="M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-strip" viewBox="0 0 24 24"><path d="M7 2.5h10V18l-1.7 1.6-1.6-1.6-1.7 1.6-1.6-1.6-1.7 1.6L7 18z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M10 7h4M10 11h4" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-bt" viewBox="0 0 24 24"><path d="m6.5 7.5 11 9-5.5 4.5V3l5.5 4.5-11 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m3.5 12.5 5.5 5.5L20.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
+    <symbol id="i-plate" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" fill="currentColor"/><path d="M7.5 9h9M12 9v7" fill="none" stroke="var(--knock, #1a1a1a)" stroke-width="3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="currentColor" stroke-width="3"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/><path d="M4 9h10a6 6 0 0 1 0 12h-4" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13m0-13-13 13" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3.5 6.5h17M9 6.5V3.5h6v3M6 6.5l1 14h10l1-14" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 4.5V3.5H3.5V16h1" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-front" viewBox="0 0 24 24"><path d="M12 3 2.5 8 12 13l9.5-5z" fill="currentColor"/><path d="m2.5 12.5 9.5 5 9.5-5M2.5 17l9.5 5 9.5-5" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M19.5 3v4.5H15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
+    <symbol id="i-al-left" viewBox="0 0 24 24"><path d="M3 5h18M3 10h11M3 15h18M3 20h11" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-al-center" viewBox="0 0 24 24"><path d="M3 5h18M6.5 10h11M3 15h18M6.5 20h11" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-al-right" viewBox="0 0 24 24"><path d="M3 5h18M10 10h11M3 15h18M10 20h11" stroke="currentColor" stroke-width="3"/></symbol>
+  </defs>
+</svg>
 
-  <section>
-    <h2>Conexão</h2>
-    <p>Status: <span id="status">desconectada</span></p>
-    <button id="connect">Conectar à impressora</button>
-    <button id="disconnect" class="ghost" disabled>Desconectar</button>
-  </section>
+<header class="band" id="band" aria-live="polite">
+  <div class="band-fill" id="bandFill"></div>
+  <span class="inset"><svg><use id="bandIcon" href="#i-start"/></svg></span>
+  <div class="band-msg" id="bandMsg">
+    <strong id="bandTitle">Comece por aqui</strong>
+    <span id="bandSub">Adicione um texto, uma imagem ou uma linha</span>
+  </div>
+  <div class="band-tools">
+    <button class="tool" id="undoBtn" aria-label="Desfazer" disabled><svg><use href="#i-undo"/></svg></button>
+    <button class="tool" id="menuBtn" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+    <button class="tool" id="cancelBtn" aria-label="Cancelar impressão" hidden><svg><use href="#i-close"/></svg></button>
+  </div>
+</header>
 
-  <section>
-    <h2>Envio</h2>
-    <div class="row">
-      <label>Bytes por pacote<input id="chunk" type="number" value="20" min="10" max="512"></label>
-      <label>Pausa (ms)<input id="delay" type="number" value="30" min="0" max="200"></label>
-    </div>
-  </section>
-
-  <section>
-    <h2>Testes</h2>
-    <button id="printText" disabled>Imprimir texto</button>
-    <button id="printImage" disabled>Imprimir imagem</button>
-    <progress id="progress" value="0" max="1"></progress>
-    <canvas id="preview" width="384" height="320"></canvas>
-  </section>
-
-  <section>
-    <h2>Registro</h2>
-    <div id="log"></div>
-  </section>
+<main class="bed" id="bed">
+  <div class="paper" id="paper">
+    <canvas id="out" aria-label="Prévia do papel"></canvas>
+    <div class="overlay" id="overlay"></div>
+    <div class="guide" id="guide" hidden></div>
+  </div>
+  <div class="paper-end" id="paperEnd">
+    <span class="inset small"><svg><use href="#i-strip"/></svg></span>
+    <span>Fim do papel · <b id="lengthLabel">1,5 cm</b></span>
+  </div>
 </main>
 
-<script>
-const SERVICE = 0x18f0, CHAR = 0x2af1;   // ESC/POS write port on KPrinter / JK-5801P printers
-const WIDTH = 384;                        // 58 mm paper = 384 dots
-const $ = id => document.getElementById(id);
-let device = null, characteristic = null;
+<footer class="dock" id="dock">
+  <div class="dock-inner">
+    <div class="adds" id="adds">
+      <button class="add" data-add="text"><span class="inset"><svg><use href="#i-text"/></svg></span>Texto</button>
+      <button class="add" data-add="image"><span class="inset"><svg><use href="#i-image"/></svg></span>Imagem</button>
+      <button class="add" data-add="line"><span class="inset"><svg><use href="#i-line"/></svg></span>Linha</button>
+    </div>
 
-function log(msg) { $('log').textContent += msg + '\n'; }
-function setStatus(text, cls = '') { $('status').textContent = text; $('status').className = cls; }
-function setConnected(on) {
-  ['printText', 'printImage', 'disconnect'].forEach(id => $(id).disabled = !on);
-  $('connect').disabled = on;
-}
+    <section class="sheet" id="sheet" hidden>
+      <div class="props" data-for="text">
+        <textarea id="pText" rows="2" spellcheck="true" aria-label="Texto"></textarea>
+        <div class="row tight">
+          <div class="seg fonts" role="group" aria-label="Fonte">
+            <button data-prop="font" data-val="sans" aria-label="Sem serifa">Aa</button>
+            <button data-prop="font" data-val="serif" class="serif" aria-label="Com serifa">Aa</button>
+          </div>
+          <button class="toggle sq" id="alignBtn" aria-label="Alinhamento"><svg><use id="alignIcon" href="#i-al-center"/></svg></button>
+          <button class="toggle sq" data-toggle="bold" aria-pressed="false" aria-label="Negrito"><b>N</b></button>
+          <button class="toggle sq" data-toggle="italic" aria-pressed="false" aria-label="Itálico"><i class="serif">I</i></button>
+          <button class="toggle sq" data-toggle="plate" aria-pressed="false" aria-label="Placa: texto branco em fundo preto" title="Placa: texto branco em fundo preto"><svg><use href="#i-plate"/></svg></button>
+        </div>
+        <label class="field slider"><span>Tamanho</span><input type="range" id="pSize" min="14" max="140" step="1"><output id="oSize"></output></label>
+      </div>
 
-if (!navigator.bluetooth) {
-  setStatus('Web Bluetooth indisponível neste navegador', 'err');
-  $('connect').disabled = true;
-}
+      <div class="props" data-for="image">
+        <div class="seg wide" role="group" aria-label="Estilo da foto">
+          <button data-prop="mode" data-val="foto">Foto</button>
+          <button data-prop="mode" data-val="suave">Suave</button>
+          <button data-prop="mode" data-val="contraste">Contraste</button>
+        </div>
+        <label class="field slider"><span>Brilho</span><input type="range" id="pBrightness" min="-100" max="100" step="1"><output id="oBrightness"></output></label>
+        <label class="field slider"><span>Contraste</span><input type="range" id="pContrast" min="-60" max="60" step="1"><output id="oContrast"></output></label>
+        <div class="row">
+          <button class="toggle" id="rotateBtn"><svg><use href="#i-rotate"/></svg> Girar</button>
+          <button class="toggle" id="replaceBtn"><svg><use href="#i-swap"/></svg> Trocar foto</button>
+        </div>
+      </div>
 
-$('connect').onclick = async () => {
-  try {
-    device = await navigator.bluetooth.requestDevice({
-      filters: [{ namePrefix: 'KPrinter' }],
-      optionalServices: [SERVICE],
-    });
-    device.addEventListener('gattserverdisconnected', () => {
-      setStatus('desconectada'); setConnected(false); log('link closed');
-    });
-    setStatus('conectando…');
-    const server = await device.gatt.connect();
-    characteristic = await (await server.getPrimaryService(SERVICE)).getCharacteristic(CHAR);
-    setStatus(`conectada: ${device.name}`, 'ok'); setConnected(true);
-    log(`connected to ${device.name}`);
-  } catch (e) {
-    setStatus('falhou', 'err'); log('connect error: ' + e.message);
-  }
-};
+      <div class="props" data-for="line">
+        <div class="seg wide" role="group" aria-label="Estilo da linha">
+          <button data-prop="style" data-val="solid">Contínua</button>
+          <button data-prop="style" data-val="dashed">Tracejada</button>
+          <button data-prop="style" data-val="dotted">Pontilhada</button>
+        </div>
+        <label class="field slider"><span>Espessura</span><input type="range" id="pThickness" min="1" max="16" step="1"><output id="oThickness"></output></label>
+      </div>
 
-$('disconnect').onclick = () => device?.gatt.disconnect();
+      <div class="sheet-actions">
+        <button class="icon-btn" id="deleteBtn" aria-label="Excluir"><svg><use href="#i-trash"/></svg></button>
+        <button class="icon-btn" id="dupBtn" aria-label="Duplicar"><svg><use href="#i-copy"/></svg></button>
+        <button class="icon-btn" id="frontBtn" aria-label="Trazer para a frente"><svg><use href="#i-front"/></svg></button>
+        <button class="done" id="doneBtn"><span class="inset"><svg><use href="#i-check"/></svg></span>Concluir</button>
+      </div>
+    </section>
 
-async function send(bytes) {
-  const size = +$('chunk').value, pause = +$('delay').value;
-  const bar = $('progress'); bar.max = bytes.length; bar.value = 0;
-  const t0 = performance.now();
-  for (let i = 0; i < bytes.length; i += size) {
-    await characteristic.writeValueWithoutResponse(bytes.slice(i, i + size));
-    bar.value = Math.min(i + size, bytes.length);
-    if (pause) await new Promise(r => setTimeout(r, pause));
-  }
-  const s = (performance.now() - t0) / 1000;
-  log(`sent ${bytes.length} B in ${s.toFixed(1)} s (${Math.round(bytes.length / s)} B/s) · chunk ${size}, pause ${pause} ms`);
-}
+    <button class="print" id="printBtn">
+      <span class="print-label">Imprimir</span>
+      <span class="print-eta"><b id="etaNum">3</b> s</span>
+      <span class="inset"><svg><use href="#i-arrow"/></svg></span>
+    </button>
+  </div>
+</footer>
 
-// ESC/POS text in code page PC860 (ESC t 3). Only the characters needed for the test.
-const PC860 = { 'á':0xa0,'à':0x85,'â':0x83,'ã':0x84,'é':0x82,'ê':0x88,'í':0xa1,'ó':0xa2,'ô':0x93,'õ':0x94,'ú':0xa3,'ç':0x87,'Ç':0x80 };
-function encode(text) { return [...text].map(c => PC860[c] ?? (c.charCodeAt(0) < 128 ? c.charCodeAt(0) : 0x3f)); }
+<dialog class="menu" id="menu">
+  <form method="dialog">
+    <header><h2>Thermal Canvas</h2><button class="tool" value="close" aria-label="Fechar"><svg><use href="#i-close"/></svg></button></header>
+    <button class="menu-item" id="newBtn" value="new" type="submit"><span class="inset"><svg><use href="#i-strip"/></svg></span><span>Novo papel<small>Limpa o rascunho. Dá para desfazer.</small></span></button>
+    <div class="field"><span>Velocidade</span>
+      <div class="seg wide" role="group" aria-label="Velocidade">
+        <button type="button" data-speed="segura">Segura</button>
+        <button type="button" data-speed="normal">Normal</button>
+        <button type="button" data-speed="rapida">Rápida</button>
+      </div>
+      <small id="speedNote"></small>
+    </div>
+    <label class="field slider wide-label"><span>Avanço no fim</span><input type="range" id="sFeed" min="1" max="10" step="1"><output id="oFeed"></output></label>
+    <p class="menu-foot">Tudo fica salvo só neste aparelho. <a href="test.html">Página de teste do Bluetooth</a></p>
+  </form>
+</dialog>
 
-$('printText').onclick = async () => {
-  const bytes = new Uint8Array([
-    0x1b, 0x40, 0x1b, 0x74, 3, 0x1b, 0x61, 1, 0x1b, 0x45, 1,
-    ...encode('Olá do navegador!'), 0x1b, 0x45, 0, 0x0a,
-    ...encode('ação, coração, você'), 0x0a, 0x0a, 0x0a, 0x0a,
-  ]);
-  try { await send(bytes); } catch (e) { log('print error: ' + e.message); }
-};
-
-// Test image: gradient + shapes + text, Floyd–Steinberg dithered, sent as GS v 0 bands.
-function drawTestImage() {
-  const c = $('preview'), g = c.getContext('2d');
-  const grad = g.createLinearGradient(0, 0, WIDTH, 0);
-  grad.addColorStop(0, '#000'); grad.addColorStop(1, '#fff');
-  g.fillStyle = '#fff'; g.fillRect(0, 0, WIDTH, c.height);
-  g.fillStyle = grad; g.fillRect(0, 0, WIDTH, 120);
-  for (let r = 90; r > 0; r -= 15) {
-    g.beginPath(); g.arc(WIDTH / 2, 215, r, 0, Math.PI * 2);
-    g.fillStyle = `hsl(0 0% ${100 - r}%)`; g.fill();
-  }
-  g.fillStyle = '#000'; g.font = 'bold 28px system-ui'; g.textAlign = 'center';
-  g.fillText('Thermal Canvas', WIDTH / 2, 160);
-  dither(g, c.width, c.height);
-}
-
-function dither(g, w, h) {
-  const img = g.getImageData(0, 0, w, h), d = img.data;
-  const lum = new Float32Array(w * h);
-  for (let i = 0; i < w * h; i++) lum[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    const i = y * w + x, old = lum[i], v = old < 128 ? 0 : 255, err = old - v;
-    lum[i] = v;
-    if (x + 1 < w) lum[i + 1] += err * 7 / 16;
-    if (y + 1 < h) {
-      if (x > 0) lum[i + w - 1] += err * 3 / 16;
-      lum[i + w] += err * 5 / 16;
-      if (x + 1 < w) lum[i + w + 1] += err * 1 / 16;
-    }
-  }
-  for (let i = 0; i < w * h; i++) d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = lum[i];
-  g.putImageData(img, 0, 0);
-}
-
-function raster(canvas, band = 64) {
-  const w = canvas.width, h = canvas.height, wb = w / 8;
-  const d = canvas.getContext('2d').getImageData(0, 0, w, h).data;
-  const out = [0x1b, 0x40];
-  for (let top = 0; top < h; top += band) {
-    const bh = Math.min(band, h - top);
-    out.push(0x1d, 0x76, 0x30, 0, wb & 0xff, wb >> 8, bh & 0xff, bh >> 8);
-    for (let y = top; y < top + bh; y++) for (let xb = 0; xb < wb; xb++) {
-      let byte = 0;
-      for (let bit = 0; bit < 8; bit++) if (d[(y * w + xb * 8 + bit) * 4] < 128) byte |= 0x80 >> bit;
-      out.push(byte);
-    }
-  }
-  out.push(0x0a, 0x0a, 0x0a, 0x0a);
-  return new Uint8Array(out);
-}
-
-$('printImage').onclick = async () => {
-  try { await send(raster($('preview'))); } catch (e) { log('print error: ' + e.message); }
-};
-
-drawTestImage();
-</script>
+<input type="file" id="fileInput" accept="image/*" hidden>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

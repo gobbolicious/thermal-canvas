@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: Thermal Canvas",
+  "extensions": {
+    "colorMeta": {
+      "signal-yellow": {
+        "role": "primary",
+        "displayName": "Signal Yellow",
+        "canonical": "oklch(86.5% 0.177 90.4)",
+        "tonalRamp": [
+          "#120a00",
+          "#2d2304",
+          "#4e3e06",
+          "#725b08",
+          "#9c7c09",
+          "#c89f07",
+          "#f5c402",
+          "#ffe960"
+        ]
+      },
+      "signal-yellow-pressed": {
+        "role": "primary",
+        "displayName": "Signal Yellow Pressed",
+        "canonical": "oklch(80.1% 0.164 90.5)",
+        "tonalRamp": [
+          "#120a00",
+          "#2f2200",
+          "#503d00",
+          "#735a00",
+          "#9c7c00",
+          "#c89f00",
+          "#f1c538",
+          "#ffeb7e"
+        ]
+      },
+      "sign-black": {
+        "role": "neutral",
+        "displayName": "Sign Black",
+        "canonical": "oklch(15.0% 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "dock-panel": {
+        "role": "neutral",
+        "displayName": "Dock Panel",
+        "canonical": "oklch(21.8% 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "dock-panel-line": {
+        "role": "neutral",
+        "displayName": "Dock Panel Line",
+        "canonical": "oklch(32.1% 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "bed-grey": {
+        "role": "neutral",
+        "displayName": "Bed Grey",
+        "canonical": "oklch(92.5% 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "ink-on-yellow-soft": {
+        "role": "neutral",
+        "displayName": "Ink On Yellow Soft",
+        "canonical": "oklch(44.5% 0.032 85.6)",
+        "tonalRamp": [
+          "#0f0a03",
+          "#292316",
+          "#473f2e",
+          "#655d4a",
+          "#877f6f",
+          "#aba496",
+          "#cfcabf",
+          "#f2eee5"
+        ]
+      },
+      "ink-on-black-soft": {
+        "role": "neutral",
+        "displayName": "Ink On Black Soft",
+        "canonical": "oklch(78.3% 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "monument": {
+        "displayName": "Monument",
+        "purpose": "Seconds left and paper length; numerals only."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The band instruction, the Imprimir label, the menu title."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Button and menu-item labels, units beside monumental numbers."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Band second line, slider labels, segments, paper-end caption."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Field labels, menu subheads and helper notes on black."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-lift",
+        "value": "0 1px 2px rgba(0,0,0,.12), 0 6px 18px rgba(0,0,0,.08)",
+        "purpose": "The paper strip only; the chrome is flat."
+      },
+      {
+        "name": "selection-halo",
+        "value": "0 0 0 5px #ffcc00",
+        "purpose": "Ring around a selected block, paired with a 2px sign-black outline offset 2px."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-sign",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Easing for the band flap and the sheet rise."
+      },
+      {
+        "name": "band-flap",
+        "value": "180ms",
+        "purpose": "Split-flap swap when the band re-signs."
+      },
+      {
+        "name": "sheet-rise",
+        "value": "220ms",
+        "purpose": "Contextual sheet rises 16px from the dock."
+      },
+      {
+        "name": "progress-fill",
+        "value": "300ms linear",
+        "purpose": "Band fill steps during printing."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "400px"
+      },
+      {
+        "name": "desktop",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Band",
+      "kind": "custom",
+      "refersTo": "band",
+      "description": "The always-present yellow sign naming the next decision; re-signs with a split-flap swap.",
+      "html": "<header class=\"ds-band\"><span class=\"ds-inset\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M10.2 2.5h3.6v10.5H19l-7 8.5-7-8.5h5.2z\" fill=\"currentColor\"/></svg></span><div class=\"ds-band-msg\"><strong>Comece por aqui</strong><span>Adicione um texto, uma imagem ou uma linha</span></div></header>",
+      "css": ".ds-inset { display: grid; place-items: center; width: 44px; height: 44px; flex: none; background: #0b0b0b; color: #fff; } .ds-band { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 12px 16px; background: #ffcc00; color: #0b0b0b; border-bottom: 2px solid #0b0b0b; font-family: \"Fira Sans\", system-ui, sans-serif; } .ds-band-msg { display: grid; } .ds-band-msg strong { font-size: 20px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; } .ds-band-msg span { font-size: 15px; color: #5c5340; line-height: 1.35; } .ds-band:hover .ds-band-msg { animation: ds-flap 180ms cubic-bezier(.16,1,.3,1); } @keyframes ds-flap { from { transform: translateY(-55%); opacity: 0; clip-path: inset(55% 0 0 0); } to { transform: none; opacity: 1; clip-path: inset(0); } }"
+    },
+    {
+      "name": "Band, departing",
+      "kind": "custom",
+      "refersTo": "band-departing",
+      "description": "The band during printing: monumental countdown with a black fill along the bottom edge.",
+      "html": "<header class=\"ds-band ds-departing\"><div class=\"ds-fill\"></div><span class=\"ds-inset\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M7 2.5h10V18l-1.7 1.6-1.6-1.6-1.7 1.6-1.6-1.6-1.7 1.6L7 18z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M10 7h4M10 11h4\" stroke=\"currentColor\" stroke-width=\"3\"/></svg></span><div class=\"ds-band-msg\"><strong>26 s</strong><span>Imprimindo 6,4 cm · deixe o app aberto</span></div></header>",
+      "css": ".ds-inset { display: grid; place-items: center; width: 44px; height: 44px; flex: none; background: #0b0b0b; color: #fff; } .ds-band { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 12px 16px; background: #ffcc00; color: #0b0b0b; border-bottom: 2px solid #0b0b0b; font-family: \"Fira Sans\", system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-band > :not(.ds-fill) { position: relative; } .ds-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: #0b0b0b; transform-origin: left; transform: scaleX(.4); transition: transform 300ms linear; } .ds-band:hover .ds-fill { transform: scaleX(.8); } .ds-band-msg { display: grid; } .ds-band-msg strong { font-size: 46px; font-weight: 800; line-height: 1; letter-spacing: -.03em; } .ds-band-msg span { font-size: 15px; color: #5c5340; }"
+    },
+    {
+      "name": "Imprimir bar",
+      "kind": "button",
+      "refersTo": "button-print",
+      "description": "The one primary action: full-width yellow bar with monumental seconds and the arrow on the right edge.",
+      "html": "<button class=\"ds-print\"><span class=\"ds-label\">Imprimir</span><span class=\"ds-eta\"><b>42</b> s</span><span class=\"ds-inset ds-big\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M2.5 10.2h10.5V5l8.5 7-8.5 7v-5.2H2.5z\" fill=\"currentColor\"/></svg></span></button>",
+      "css": ".ds-inset { display: grid; place-items: center; width: 44px; height: 44px; flex: none; background: #0b0b0b; color: #fff; } .ds-print { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 6px 6px 6px 18px; background: #ffcc00; color: #0b0b0b; border: 0; border-radius: 0; cursor: pointer; font-family: \"Fira Sans\", system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-label { flex: 1; text-align: left; font-size: 20px; font-weight: 800; } .ds-eta { font-size: 17px; font-weight: 600; } .ds-eta b { font-size: 46px; font-weight: 800; letter-spacing: -.03em; line-height: 1; } .ds-big { width: 64px; height: 64px; } .ds-big svg { width: 32px; height: 32px; } .ds-print:active { background: #e6b800; } .ds-print:focus-visible { outline: 3px solid #ffcc00; outline-offset: 2px; } .ds-print:disabled { background: #4a4a4a; color: #9a9a9a; }"
+    },
+    {
+      "name": "Add button",
+      "kind": "button",
+      "refersTo": "button-add",
+      "description": "Dock button that adds a block: dark panel, black pictogram inset, label.",
+      "html": "<div class=\"ds-dock\"><button class=\"ds-add\"><span class=\"ds-inset\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M5 5h14M12 5v15M9 20h6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"square\"/></svg></span>Texto</button></div>",
+      "css": ".ds-inset { display: grid; place-items: center; width: 44px; height: 44px; flex: none; background: #0b0b0b; color: #fff; } .ds-dock { background: #0b0b0b; padding: 12px; } .ds-add { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 12px 4px 4px; background: #1a1a1a; border: 1px solid #333; border-radius: 0; color: #fff; font-size: 17px; font-weight: 600; cursor: pointer; font-family: \"Fira Sans\", system-ui, sans-serif; } .ds-add .ds-inset { width: 42px; height: 42px; border: 1px solid #444; } .ds-add:hover { border-color: #666; } .ds-add:active { background: #262626; } .ds-add:focus-visible { outline: 3px solid #ffcc00; outline-offset: 2px; }"
+    },
+    {
+      "name": "Concluir button",
+      "kind": "button",
+      "refersTo": "button-done",
+      "description": "Yellow confirm that closes the contextual sheet.",
+      "html": "<div class=\"ds-dock\"><button class=\"ds-done\"><span class=\"ds-inset\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"m3.5 12.5 5.5 5.5L20.5 6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"square\"/></svg></span>Concluir</button></div>",
+      "css": ".ds-inset { display: grid; place-items: center; width: 44px; height: 44px; flex: none; background: #0b0b0b; color: #fff; } .ds-dock { background: #0b0b0b; padding: 12px; } .ds-done { display: flex; align-items: center; gap: 12px; min-height: 52px; min-width: 200px; padding: 4px 16px 4px 4px; background: #ffcc00; color: #0b0b0b; border: 0; border-radius: 0; font-size: 17px; font-weight: 800; cursor: pointer; font-family: \"Fira Sans\", system-ui, sans-serif; } .ds-done:active { background: #e6b800; } .ds-done:focus-visible { outline: 3px solid #ffcc00; outline-offset: 2px; }"
+    },
+    {
+      "name": "Icon button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Square dock-panel button for delete, duplicate and bring to front.",
+      "html": "<div class=\"ds-dock\"><button class=\"ds-icon-btn\" aria-label=\"Excluir\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M3.5 6.5h17M9 6.5V3.5h6v3M6 6.5l1 14h10l1-14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg></button></div>",
+      "css": ".ds-dock { background: #0b0b0b; padding: 12px; } .ds-icon-btn { width: 52px; height: 52px; display: grid; place-items: center; background: #1a1a1a; border: 1px solid #333; border-radius: 0; color: #fff; cursor: pointer; } .ds-icon-btn:active { background: #262626; } .ds-icon-btn:focus-visible { outline: 3px solid #ffcc00; outline-offset: 2px; }"
+    },
+    {
+      "name": "Segmented choice",
+      "kind": "chip",
+      "refersTo": "segment",
+      "description": "Joined cells; the current choice turns signal yellow.",
+      "html": "<div class=\"ds-dock\"><div class=\"ds-seg\"><button aria-pressed=\"true\">Foto</button><button aria-pressed=\"false\">Suave</button><button aria-pressed=\"false\">Contraste</button></div></div>",
+      "css": ".ds-dock { background: #0b0b0b; padding: 12px; } .ds-seg { display: flex; border: 1px solid #333; } .ds-seg button { flex: 1; min-height: 44px; padding: 0 10px; background: #1a1a1a; border: 0; border-right: 1px solid #333; border-radius: 0; color: #fff; font-size: 15px; cursor: pointer; font-family: \"Fira Sans\", system-ui, sans-serif; } .ds-seg button:last-child { border-right: 0; } .ds-seg button[aria-pressed=\"true\"] { background: #ffcc00; color: #0b0b0b; font-weight: 600; } .ds-seg button:active { background: #262626; } .ds-seg button:focus-visible { outline: 3px solid #ffcc00; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text field",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "White square field on the dock; focus swaps the border to yellow.",
+      "html": "<div class=\"ds-dock\"><textarea class=\"ds-input\" rows=\"2\">Primeiro café na casa nova</textarea></div>",
+      "css": ".ds-dock { background: #0b0b0b; padding: 12px; } .ds-input { width: 100%; resize: none; min-height: 52px; padding: 10px 12px; background: #fff; color: #0b0b0b; border: 2px solid #fff; border-radius: 0; font-size: 16px; line-height: 1.35; font-family: \"Fira Sans\", system-ui, sans-serif; } .ds-input:focus { border-color: #ffcc00; outline: none; }"
+    },
+    {
+      "name": "Menu item",
+      "kind": "nav",
+      "refersTo": "menu-item",
+      "description": "Row in the black settings dialog; the one place the inset inverts to yellow.",
+      "html": "<div class=\"ds-menu\"><button class=\"ds-item\"><span class=\"ds-inset\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M7 2.5h10V18l-1.7 1.6-1.6-1.6-1.7 1.6-1.6-1.6-1.7 1.6L7 18z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M10 7h4M10 11h4\" stroke=\"currentColor\" stroke-width=\"3\"/></svg></span><span>Novo papel<small>Limpa o rascunho. Dá para desfazer.</small></span></button></div>",
+      "css": ".ds-inset { display: grid; place-items: center; width: 44px; height: 44px; flex: none; background: #0b0b0b; color: #fff; } .ds-menu { background: #0b0b0b; padding: 16px; } .ds-item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 4px; background: #1a1a1a; border: 1px solid #333; border-radius: 0; color: #fff; font-size: 17px; font-weight: 600; cursor: pointer; font-family: \"Fira Sans\", system-ui, sans-serif; } .ds-item .ds-inset { background: #ffcc00; color: #0b0b0b; } .ds-item small { display: block; font-size: 13px; font-weight: 400; color: #b8b8b8; } .ds-item:active { background: #262626; } .ds-item:focus-visible { outline: 3px solid #ffcc00; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Departure Board",
+    "overview": "The editor is run like airport wayfinding. One signal-yellow band across the top always names the next decision, in one bold sentence with a black pictogram inset beside it. A black dock at the bottom holds the few actions that exist and a full-width yellow Imprimir bar. Between them, a flat grey bed carries the white strip, which shows the real 1-bit print output and is the only thing on screen that is not signage. The interface signs; the paper speaks.\n\nThe world is flat, square and high-contrast. Two colours do all the work: yellow for \"this is the instruction / this is the action\", black for \"this is equipment\". Everything sits on hard edges with zero radius, borders are thin rules rather than shadows, and type is a single humanist sans in sentence case, bold where it must be read from a distance. Numbers that matter (seconds left, paper length) are set at monumental scale with tabular figures, the way a departure board sets gate numbers.\n\nMotion is limited to signage behaviour: the band re-signs with a short split-flap swap whenever the state changes, sheets rise from the dock, and during printing the band becomes a departure sign whose countdown runs at monumental size while a black fill crosses its bottom edge. Nothing else moves.",
+    "keyCharacteristics": [
+      "One yellow band, always present, always one instruction.",
+      "Pictograms drawn as white line art in black square insets, never loose.",
+      "Zero corner radius everywhere.",
+      "Yellow means action or current choice; black means the dock and the equipment.",
+      "Monumental tabular numerals for seconds and length.",
+      "The paper strip is product content, outside the colour system."
+    ],
+    "rules": [
+      {
+        "name": "The Two Voices Rule",
+        "body": "Yellow and black are the only colours with meaning. There is no second accent hue, no red for errors and no green for success: a warning is the same yellow band with the alert pictogram and plain words.",
+        "section": "colors"
+      },
+      {
+        "name": "The Yellow Is An Instruction Rule",
+        "body": "Yellow is spent only on the band and on the action or choice it points at. A yellow surface that is neither an instruction nor a selected or primary control is a bug.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Is Not Palette Rule",
+        "body": "The dithered strip is the real print output. Never tint it, theme it, or sample UI colours from it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "All UI copy is sentence case. No uppercase labels, no letterspaced caps.",
+        "section": "typography"
+      },
+      {
+        "name": "The Monument Is For Numbers Rule",
+        "body": "The 46px weight-800 setting is reserved for the figures a person reads across the room: seconds left and paper length. Words do not go monumental.",
+        "section": "typography"
+      },
+      {
+        "name": "The Arrow On The Edge Rule",
+        "body": "A directional pictogram sits on the edge it points past: the Imprimir arrow is the rightmost element of its bar, flush in its black inset.",
+        "section": "layout"
+      },
+      {
+        "name": "The Only The Paper Floats Rule",
+        "body": "No control, sheet, dialog or button casts a shadow. If something needs separation, give it a rule or a darker panel.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put every instruction, warning and status in the band, one sentence plus one supporting line.",
+      "Do house every pictogram in a square inset: black with white strokes on yellow, grey and dock surfaces; yellow with black strokes only on menu items.",
+      "Do keep all corners square (0px) and all controls at least 44px, 48px by default.",
+      "Do set seconds and paper length in the Monument style with tabular figures.",
+      "Do mark the current choice by turning its cell signal yellow with black text.",
+      "Do keep motion to the band flap, the sheet rise and the progress fill, and drop them under reduced motion."
+    ],
+    "donts": [
+      "Don't add a second accent colour (no red errors, no green success); warnings use the yellow band and the alert pictogram.",
+      "Don't round corners or add shadows to controls; only the paper strip lifts.",
+      "Don't set UI copy in uppercase or letterspaced caps, or in any face other than Fira Sans.",
+      "Don't put loose pictograms on a surface without their inset, or use emoji or text glyphs as icons.",
+      "Don't add toolbars of always-visible tools; contextual controls appear in the dock sheet for the selected block only.",
+      "Don't tint, frame or recolour the paper preview; it must stay the exact 1-bit output."
+    ]
+  }
+}

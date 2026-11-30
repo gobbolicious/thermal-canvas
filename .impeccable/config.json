@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T12:08:16.525Z",
+        "reason": "builder judgment: segmented controls (.seg) are 44px buttons that fill their frame by design, and the menu dialog's yellow header is a full-bleed band; both checked on render"
+      }
+    ]
+  }
+}

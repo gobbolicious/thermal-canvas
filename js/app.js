@@ -216,7 +216,7 @@ function makeNode(b) {
   el.dataset.id = b.id;
   const handle = document.createElement('div');
   handle.className = 'handle';
-  handle.innerHTML = '<svg><use href="#i-arrow"/></svg>';
+  handle.innerHTML = `<svg><use href="#i-${b.type === 'line' ? 'resize-h' : 'resize'}"/></svg>`;
   el.append(handle);
   el.addEventListener('pointerdown', e => startGesture(e, el.dataset.id, e.target.closest('.handle') ? 'resize' : 'move'));
   el.addEventListener('focus', () => select(el.dataset.id));

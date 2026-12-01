@@ -177,13 +177,13 @@ Supporting one-off values in the build: pressed dock controls use #262626; the d
 - **Monument** (800, 46px, line-height 1, -0.03em): the estimated seconds on the Imprimir bar and the band's countdown during printing. Numerals only.
 - **Title** (800, 20px, line-height 1.15, -0.01em): the band's instruction line, the Imprimir label, the menu title.
 - **Label** (600, 17px): add buttons, Concluir, menu items, font-choice segments, the unit beside monumental numbers.
-- **Body** (400, 15px, line-height 1.35): the band's second line (clamped to two lines), slider labels, segment text, the paper-end caption.
+- **Body** (400, 15px, line-height 1.35): the band's second line (clamped to two lines), slider labels, segment text, the italic paper-length note under the strip ("Tamanho estimado da impressão"), never bold.
 - **Small** (600, 13px): field labels and menu subheads on black; 400 weight for helper notes.
 
 ### Named Rules
 **The Sentence Case Rule.** All UI copy is sentence case. No uppercase labels, no letterspaced caps.
 
-**The Monument Is For Numbers Rule.** The 46px weight-800 setting is reserved for the figures a person reads across the room: seconds left and paper length. Words do not go monumental.
+**The Monument Is For Numbers Rule.** The 46px weight-800 setting is reserved for the figures a person reads across the room: seconds left. Words do not go monumental.
 
 ## Layout
 
@@ -209,7 +209,7 @@ Flat. The chrome has no shadows; depth is told by colour bands (yellow over grey
 
 ## Shapes
 
-Square everywhere: zero radius on buttons, fields, insets, handles, slider thumbs and dialogs. Borders are 1px on dock controls, 2px for the band's bottom rule, handles, slider thumbs and the text field. The recurring silhouette is the **pictogram inset**: a solid black square holding a white 24px line pictogram (18-32px depending on host size), used in the band, on every add button, on Concluir, on the Imprimir bar, on menu items and beside the paper length. Pictograms are drawn in a 24-unit box with square or miter joins and one stroke weight, 3 units, across the whole set; arrows are filled silhouettes.
+Square everywhere: zero radius on buttons, fields, insets, handles, slider thumbs and dialogs. Borders are 1px on dock controls, 2px for the band's bottom rule, handles, slider thumbs and the text field. The recurring silhouette is the **pictogram inset**: a solid black square holding a white 24px line pictogram (18-32px depending on host size), used in the band, on every add button, on Concluir, on the Imprimir bar, and on menu items. Pictograms are drawn in a 24-unit box with square or miter joins and one stroke weight, 2 units, across the whole set, arrows included.
 
 ## Components
 
@@ -247,7 +247,7 @@ Ease `cubic-bezier(.16, 1, .3, 1)`. Band flap 180ms; sheets rise 16px in 220ms; 
 - **Do** put every instruction, warning and status in the band, one sentence plus one supporting line.
 - **Do** house every pictogram in a square inset: black with white strokes on yellow, grey and dock surfaces; yellow with black strokes only on menu items.
 - **Do** keep all corners square (0px) and all controls at least 44px, 48px by default.
-- **Do** set seconds and paper length in the Monument style with tabular figures.
+- **Do** set the seconds in the Monument style with tabular figures.
 - **Do** mark the current choice by turning its cell signal yellow with black text.
 - **Do** keep motion to the band flap, the sheet rise and the progress fill, and drop them under reduced motion.
 

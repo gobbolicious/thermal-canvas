@@ -1,7 +1,7 @@
 // Network first, so a new deploy shows up on the next open; the cache is only the offline fallback.
 // Requests revalidate with the server ({cache: 'no-cache'}), so GitHub Pages' 10-minute
 // browser cache never hands back an old file.
-const CACHE = 'thermal-canvas-v5';
+const CACHE = 'thermal-canvas-v6';
 const SHELL = [
   './', 'index.html', 'test.html', 'manifest.webmanifest',
   'assets/styles.css', 'assets/fonts.css', 'assets/icon.svg', 'assets/icon-192.png',

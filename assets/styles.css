@@ -150,10 +150,8 @@ svg { width: 24px; height: 24px; display: block; flex: none; }
   width: var(--paper-w, 336px);
   margin: 10px auto 0;
   min-width: 220px;
-  display: flex; align-items: center; gap: 10px;
-  font-size: var(--t-body); color: #3d3d3d;
+  font-size: var(--t-body); font-style: italic; color: #3d3d3d;
 }
-.paper-end b { font-weight: 800; color: var(--black); }
 
 /* ---------- the dock ---------- */
 .dock {

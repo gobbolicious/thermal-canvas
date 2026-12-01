@@ -143,7 +143,7 @@
     "typographyMeta": {
       "monument": {
         "displayName": "Monument",
-        "purpose": "Seconds left and paper length; numerals only."
+        "purpose": "Seconds left; numerals only."
       },
       "title": {
         "displayName": "Title",
@@ -155,7 +155,7 @@
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Band second line, slider labels, segments, paper-end caption."
+        "purpose": "Band second line, slider labels, segments, italic paper-length note."
       },
       "small": {
         "displayName": "Small",
@@ -221,7 +221,7 @@
       "kind": "custom",
       "refersTo": "band-departing",
       "description": "The band during printing: monumental countdown with a black fill along the bottom edge.",
-      "html": "<header class=\"ds-band ds-departing\"><div class=\"ds-fill\"></div><span class=\"ds-inset\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M7 2.5h10V18l-1.7 1.6-1.6-1.6-1.7 1.6-1.6-1.6-1.7 1.6L7 18z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M10 7h4M10 11h4\" stroke=\"currentColor\" stroke-width=\"3\"/></svg></span><div class=\"ds-band-msg\"><strong>26 s</strong><span>Imprimindo 6,4 cm · deixe o app aberto</span></div></header>",
+      "html": "<header class=\"ds-band ds-departing\"><div class=\"ds-fill\"></div><span class=\"ds-inset\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M7 2.5h10V18l-1.7 1.6-1.6-1.6-1.7 1.6-1.6-1.6-1.7 1.6L7 18z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M10 7h4M10 11h4\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></span><div class=\"ds-band-msg\"><strong>26 s</strong><span>Imprimindo 6,4 cm · deixe o app aberto</span></div></header>",
       "css": ".ds-inset { display: grid; place-items: center; width: 44px; height: 44px; flex: none; background: #0b0b0b; color: #fff; } .ds-band { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 12px 16px; background: #ffcc00; color: #0b0b0b; border-bottom: 2px solid #0b0b0b; font-family: \"Fira Sans\", system-ui, sans-serif; font-variant-numeric: tabular-nums; } .ds-band > :not(.ds-fill) { position: relative; } .ds-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: #0b0b0b; transform-origin: left; transform: scaleX(.4); transition: transform 300ms linear; } .ds-band:hover .ds-fill { transform: scaleX(.8); } .ds-band-msg { display: grid; } .ds-band-msg strong { font-size: 46px; font-weight: 800; line-height: 1; letter-spacing: -.03em; } .ds-band-msg span { font-size: 15px; color: #5c5340; }"
     },
     {
@@ -237,7 +237,7 @@
       "kind": "button",
       "refersTo": "button-add",
       "description": "Dock button that adds a block: dark panel, black pictogram inset, label.",
-      "html": "<div class=\"ds-dock\"><button class=\"ds-add\"><span class=\"ds-inset\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M5 5h14M12 5v15M9 20h6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"square\"/></svg></span>Texto</button></div>",
+      "html": "<div class=\"ds-dock\"><button class=\"ds-add\"><span class=\"ds-inset\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M5 5h14M12 5v15M9 20h6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"/></svg></span>Texto</button></div>",
       "css": ".ds-inset { display: grid; place-items: center; width: 44px; height: 44px; flex: none; background: #0b0b0b; color: #fff; } .ds-dock { background: #0b0b0b; padding: 12px; } .ds-add { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 12px 4px 4px; background: #1a1a1a; border: 1px solid #333; border-radius: 0; color: #fff; font-size: 17px; font-weight: 600; cursor: pointer; font-family: \"Fira Sans\", system-ui, sans-serif; } .ds-add .ds-inset { width: 42px; height: 42px; border: 1px solid #444; } .ds-add:hover { border-color: #666; } .ds-add:active { background: #262626; } .ds-add:focus-visible { outline: 3px solid #ffcc00; outline-offset: 2px; }"
     },
     {
@@ -245,7 +245,7 @@
       "kind": "button",
       "refersTo": "button-done",
       "description": "Yellow confirm that closes the contextual sheet.",
-      "html": "<div class=\"ds-dock\"><button class=\"ds-done\"><span class=\"ds-inset\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"m3.5 12.5 5.5 5.5L20.5 6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"square\"/></svg></span>Concluir</button></div>",
+      "html": "<div class=\"ds-dock\"><button class=\"ds-done\"><span class=\"ds-inset\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"m3.5 12.5 5.5 5.5L20.5 6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\"/></svg></span>Concluir</button></div>",
       "css": ".ds-inset { display: grid; place-items: center; width: 44px; height: 44px; flex: none; background: #0b0b0b; color: #fff; } .ds-dock { background: #0b0b0b; padding: 12px; } .ds-done { display: flex; align-items: center; gap: 12px; min-height: 52px; min-width: 200px; padding: 4px 16px 4px 4px; background: #ffcc00; color: #0b0b0b; border: 0; border-radius: 0; font-size: 17px; font-weight: 800; cursor: pointer; font-family: \"Fira Sans\", system-ui, sans-serif; } .ds-done:active { background: #e6b800; } .ds-done:focus-visible { outline: 3px solid #ffcc00; outline-offset: 2px; }"
     },
     {
@@ -253,7 +253,7 @@
       "kind": "button",
       "refersTo": "button-icon",
       "description": "Square dock-panel button for delete, duplicate and bring to front.",
-      "html": "<div class=\"ds-dock\"><button class=\"ds-icon-btn\" aria-label=\"Excluir\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M3.5 6.5h17M9 6.5V3.5h6v3M6 6.5l1 14h10l1-14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg></button></div>",
+      "html": "<div class=\"ds-dock\"><button class=\"ds-icon-btn\" aria-label=\"Excluir\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M3.5 6.5h17M9 6.5V3.5h6v3M6 6.5l1 14h10l1-14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg></button></div>",
       "css": ".ds-dock { background: #0b0b0b; padding: 12px; } .ds-icon-btn { width: 52px; height: 52px; display: grid; place-items: center; background: #1a1a1a; border: 1px solid #333; border-radius: 0; color: #fff; cursor: pointer; } .ds-icon-btn:active { background: #262626; } .ds-icon-btn:focus-visible { outline: 3px solid #ffcc00; outline-offset: 2px; }"
     },
     {
@@ -277,7 +277,7 @@
       "kind": "nav",
       "refersTo": "menu-item",
       "description": "Row in the black settings dialog; the one place the inset inverts to yellow.",
-      "html": "<div class=\"ds-menu\"><button class=\"ds-item\"><span class=\"ds-inset\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M7 2.5h10V18l-1.7 1.6-1.6-1.6-1.7 1.6-1.6-1.6-1.7 1.6L7 18z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M10 7h4M10 11h4\" stroke=\"currentColor\" stroke-width=\"3\"/></svg></span><span>Novo papel<small>Limpa o rascunho. Dá para desfazer.</small></span></button></div>",
+      "html": "<div class=\"ds-menu\"><button class=\"ds-item\"><span class=\"ds-inset\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M7 2.5h10V18l-1.7 1.6-1.6-1.6-1.7 1.6-1.6-1.6-1.7 1.6L7 18z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M10 7h4M10 11h4\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></span><span>Novo papel<small>Limpa o rascunho. Dá para desfazer.</small></span></button></div>",
       "css": ".ds-inset { display: grid; place-items: center; width: 44px; height: 44px; flex: none; background: #0b0b0b; color: #fff; } .ds-menu { background: #0b0b0b; padding: 16px; } .ds-item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 4px; background: #1a1a1a; border: 1px solid #333; border-radius: 0; color: #fff; font-size: 17px; font-weight: 600; cursor: pointer; font-family: \"Fira Sans\", system-ui, sans-serif; } .ds-item .ds-inset { background: #ffcc00; color: #0b0b0b; } .ds-item small { display: block; font-size: 13px; font-weight: 400; color: #b8b8b8; } .ds-item:active { background: #262626; } .ds-item:focus-visible { outline: 3px solid #ffcc00; outline-offset: 2px; }"
     }
   ],
@@ -315,7 +315,7 @@
       },
       {
         "name": "The Monument Is For Numbers Rule",
-        "body": "The 46px weight-800 setting is reserved for the figures a person reads across the room: seconds left and paper length. Words do not go monumental.",
+        "body": "The 46px weight-800 setting is reserved for the figures a person reads across the room: seconds left. Words do not go monumental.",
         "section": "typography"
       },
       {
